@@ -8,7 +8,11 @@ from werkzeug.security import generate_password_hash, check_password_hash
 ROOT=Path(__file__).resolve().parent
 app=Flask(__name__)
 app.config.update(SECRET_KEY=secrets.token_bytes(32),MAX_CONTENT_LENGTH=2_000_000,
-                  SESSION_COOKIE_SAMESITE='Strict',TRUSTED_HOSTS=['localhost','127.0.0.1'])
+                  SESSION_COOKIE_SAMESITE='Strict',TRUSTED_HOSTS=[
+    'localhost',
+    '127.0.0.1',
+    'cyberquant-cybersecurity-risk.onrender.com'
+])
 DB=ROOT/'portfolio.db'
 classes=['ATM','Bank server','Customer database','Firewall','Cloud instance','Payment gateway','Workstation']
 deps=['Retail','Treasury','Payments','Technology','Operations','Corporate']
