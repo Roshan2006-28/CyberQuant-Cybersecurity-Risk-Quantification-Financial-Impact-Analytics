@@ -1,0 +1,4 @@
+PASS | 525 IDs, 6300 monthly records, December tie-out, scoring, band, reduction, SLE, gross/net/avoided ALE, overdue status, evidence, 8 KPIs, 25 heatmap cells, top ten and 12 monthly means.
+Gross 69708915.40 Net 42192954.700 Critical 21 Overdue 206 Above appetite 53 Pass 430
+Largest net ALE NL0026 879840.000
+These tests compare initial Excel caches with independent calculations. No Excel engine or VBA was run.

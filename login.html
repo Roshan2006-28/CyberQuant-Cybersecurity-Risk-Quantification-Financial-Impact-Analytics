@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<form class="panel narrow" method="post">{{csrf()}}<small>ANALYST WORKSPACE</small><h1>Banking technology risk</h1>
+<label>Username<input name="user" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+<button>Sign in →</button><p></p></form>
+{% endblock %}

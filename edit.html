@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{'Edit '+data.AssetID if data else 'Add an asset'}}</h1>
+<form method="post" action="/change/{{'edit' if data else 'add'}}" class="panel">{{csrf()}}
+<div class="grid">{% for k in fields %}<label>{{ {'AssetID':'Asset ID','ValueUSD':'Asset value (USD)','DueSerial':'Due date','ARO':'Events per year','Likelihood':'Likelihood (1–5)','Impact':'Impact (1–5)','Exposure':'Exposure factor (0–1)','Effectiveness':'Control effectiveness (0–1)','Progress':'Progress (0–1)'}.get(k,k) }}
+{% if k in options %}<select name="{{k}}">{% for opt in options[k] %}<option {{'selected' if data.get(k)==opt}}>{{opt}}</option>{% endfor %}</select>
+{% else %}<input name="{{k}}" required value="{{data.get(k,'')}}" {% if k=='AssetID' and data %}readonly{% endif %}
+{% if k=='DueSerial' %}type="date"{% elif k not in ['AssetID','Owner'] %}type="number" min="{{1 if k in ['Likelihood','Impact','ValueUSD'] else 0}}" max="{{5 if k in ['Likelihood','Impact'] else 1000000000 if k=='ValueUSD' else 100 if k=='ARO' else 1}}" step="{{1 if k in ['Likelihood','Impact'] else 'any'}}"{% endif %}>{% endif %}</label>{% endfor %}</div>
+<p>Start ID and owner with a letter. Use fractions for percentages, e.g. 0.4 for 40%.</p>
+<button>Save asset</button> <a class="btn" href="/?view=assets">Cancel</a></form>
+{% if data %}<form method="post" action="/change/delete" onsubmit="return confirm('Delete this asset from the current register?')">{{csrf()}}<input type=hidden name=AssetID value="{{data.AssetID}}"><button class="danger">Delete asset</button></form>{% endif %}
+{% endblock %}

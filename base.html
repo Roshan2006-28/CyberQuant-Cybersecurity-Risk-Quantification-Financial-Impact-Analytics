@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CyberQuant | Technology risk</title><link rel="stylesheet" href="/static/style.css">
+<body>
+{% macro csrf() %}<input type="hidden" name="token" value="{{session.token}}">{% endmacro %}
+<header><strong>◈ &nbsp; CyberQuant – Cybersecurity Risk Quantification & Financial Impact Analytics.</strong>{% if session.user %}
+<nav>{% for key,title in [('dashboard','Overview'),('assets','Risk register'),('settings','Policy'),('audit','Audit log')] %}<a class="{{'active' if view==key}}" href="/?view={{key}}">{{title}}</a>{% endfor %}</nav>
+<form action="/logout" method="post">{{csrf()}}<button>Sign out</button></form>{% endif %}</header>
+<main>{% for msg in get_flashed_messages() %}<aside>{{msg}}</aside>{% endfor %}{% block content %}{% endblock %}</main>
+<footer>CyberQuant – Cybersecurity Risk Quantification & Financial Impact Analytics &nbsp; / &nbsp; Fictional banking portfolio &nbsp; · &nbsp; USD &nbsp; · &nbsp; Local demonstration</footer></body></html>
